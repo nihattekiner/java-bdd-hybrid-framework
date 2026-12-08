@@ -1,0 +1,162 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Nightly full regression at 02:00 UTC (05:00 Istanbul)
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+    inputs:
+      tags:
+        description: "Cucumber tag expression (e.g. '@known-bug' to re-check documented defects)"
+        required: false
+        default: "@regression and not @known-bug"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  ALLURE_VERSION: "2.34.1"
+
+jobs:
+  test:
+    name: tests (${{ matrix.browser }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Chrome runs UI + API. API scenarios do not depend on the browser,
+          # so the Firefox leg runs UI only instead of calling the API twice.
+          - browser: chrome
+            scope: ""
+          - browser: firefox
+            scope: "@ui and "
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Select tag expression
+        id: tags
+        env:
+          EVENT: ${{ github.event_name }}
+          INPUT_TAGS: ${{ inputs.tags }}
+          SCOPE: ${{ matrix.scope }}
+        run: |
+          if [ "$EVENT" = "pull_request" ]; then
+            base="@smoke and not @known-bug"
+          elif [ "$EVENT" = "workflow_dispatch" ] && [ -n "$INPUT_TAGS" ]; then
+            base="$INPUT_TAGS"
+          else
+            base="@regression and not @known-bug"
+          fi
+          echo "expression=${SCOPE}(${base})" >> "$GITHUB_OUTPUT"
+          echo "Tag expression: ${SCOPE}(${base})"
+
+      - name: Run tests
+        env:
+          TAGS: ${{ steps.tags.outputs.expression }}
+        run: >
+          mvn -B -ntp test
+          -Denv=ci
+          -Dbrowser=${{ matrix.browser }}
+          -Dheadless=true
+          -Dthreads=4
+          "-Dcucumber.filter.tags=${TAGS}"
+
+      - name: Upload Allure results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-results-${{ matrix.browser }}
+          path: target/allure-results
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Upload Cucumber report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cucumber-report-${{ matrix.browser }}
+          path: target/cucumber-reports
+          retention-days: 14
+          if-no-files-found: ignore
+
+  report:
+    name: publish Allure report
+    needs: test
+    # Publish for main, nightly and manual runs; pull requests only get artifacts.
+    if: always() && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Check out previous report (for history)
+        uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          ref: gh-pages
+          path: gh-pages
+
+      - name: Download Allure results
+        uses: actions/download-artifact@v4
+        with:
+          pattern: allure-results-*
+          path: results
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Install Allure CLI
+        run: |
+          curl -sSfL -o allure.tgz "https://github.com/allure-framework/allure2/releases/download/${ALLURE_VERSION}/allure-${ALLURE_VERSION}.tgz"
+          tar -xzf allure.tgz
+          echo "$PWD/allure-${ALLURE_VERSION}/bin" >> "$GITHUB_PATH"
+
+      - name: Generate reports with history
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          mkdir -p site
+          for browser in chrome firefox; do
+            src="results/allure-results-${browser}"
+            [ -d "$src" ] || { echo "No results for ${browser}"; continue; }
+            if [ -d "gh-pages/${browser}/history" ]; then
+              cp -r "gh-pages/${browser}/history" "${src}/history"
+            fi
+            cat > "${src}/executor.json" <<EOF
+          {"name": "GitHub Actions", "type": "github", "buildName": "${browser} #${GITHUB_RUN_NUMBER}", "buildUrl": "${RUN_URL}", "reportName": "${browser}"}
+          EOF
+            allure generate "$src" -o "site/${browser}" --clean
+          done
+          cp .github/pages/index.html site/index.html
+
+      - name: Publish to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./site
+          publish_branch: gh-pages
+          commit_message: "docs(report): publish Allure report for run ${{ github.run_number }}"

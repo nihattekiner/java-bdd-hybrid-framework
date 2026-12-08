@@ -1,0 +1,48 @@
+# Selenium Grid for remote runs:
+#   docker compose up -d
+#   mvn test -Dremote=true -Dbrowser=firefox
+#   docker compose down
+#
+# Grid console: http://localhost:4444/ui
+# Pin a version with SELENIUM_VERSION, e.g. SELENIUM_VERSION=4.46.0-20260710 docker compose up -d
+# Apple Silicon: replace node-chrome with node-chromium (arm64 image).
+
+services:
+  selenium-hub:
+    image: selenium/hub:${SELENIUM_VERSION:-latest}
+    container_name: selenium-hub
+    ports:
+      - "4442:4442"
+      - "4443:4443"
+      - "4444:4444"
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:4444/status"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  chrome:
+    image: selenium/node-chrome:${SELENIUM_VERSION:-latest}
+    shm_size: 2gb
+    depends_on:
+      selenium-hub:
+        condition: service_healthy
+    environment:
+      SE_EVENT_BUS_HOST: selenium-hub
+      SE_EVENT_BUS_PUBLISH_PORT: "4442"
+      SE_EVENT_BUS_SUBSCRIBE_PORT: "4443"
+      SE_NODE_MAX_SESSIONS: "4"
+      SE_NODE_OVERRIDE_MAX_SESSIONS: "true"
+
+  firefox:
+    image: selenium/node-firefox:${SELENIUM_VERSION:-latest}
+    shm_size: 2gb
+    depends_on:
+      selenium-hub:
+        condition: service_healthy
+    environment:
+      SE_EVENT_BUS_HOST: selenium-hub
+      SE_EVENT_BUS_PUBLISH_PORT: "4442"
+      SE_EVENT_BUS_SUBSCRIBE_PORT: "4443"
+      SE_NODE_MAX_SESSIONS: "4"
+      SE_NODE_OVERRIDE_MAX_SESSIONS: "true"
