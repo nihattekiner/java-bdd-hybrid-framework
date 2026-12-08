@@ -2,6 +2,7 @@ package io.github.nihattekiner.framework.ui.pages;
 
 import io.github.nihattekiner.framework.config.ConfigManager;
 import org.openqa.selenium.By;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 
 public class LoginPage extends BasePage {
@@ -31,7 +32,13 @@ public class LoginPage extends BasePage {
         return text(ERROR);
     }
 
+    /** Waits up to the explicit timeout for the login form, e.g. after a logout redirect. */
     public boolean isDisplayed() {
-        return isVisible(LOGIN_BUTTON);
+        try {
+            visible(LOGIN_BUTTON);
+            return true;
+        } catch (TimeoutException e) {
+            return false;
+        }
     }
 }
