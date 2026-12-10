@@ -119,3 +119,11 @@ Format: *Context → Decision → Consequences*. Status of every record: **Accep
 **Decision.** The matrix runs Chrome with UI + API and Firefox with UI only (`@ui and (...)`). Pull requests run `@smoke`; pushes to `main`, the nightly schedule and manual runs run `@regression`. The manual run accepts any tag expression.
 
 **Consequences.** Cross-browser coverage where it matters (the UI) without calling a shared public API twice per run. PR feedback stays fast.
+
+## ADR-014 · Tests run with a fixed `en_US` JVM locale
+
+**Context.** The first local run on a Turkish Windows machine (`tr_TR`) failed every negative API scenario with `HttpResponseException: status code: 404` instead of returning the response for assertion. Disassembling RestAssured 5.5.6 showed the cause: the response handler for 4xx/5xx is looked up under the key `Status.FAILURE.toString()`, implemented as `name().toLowerCase()` **without a locale**. On a Turkish JVM, `"FAILURE".toLowerCase()` is `"faılure"` (dotless ı), the lookup misses, and HTTPBuilder's default handler throws. Success codes are unaffected because `"SUCCESS"` contains no `I`. CI runners use an English locale, so the pipeline alone would never have exposed it.
+
+**Decision.** Surefire starts the test JVM with `-Duser.language=en -Duser.country=US`. The framework's own code already uses `Locale.ROOT` for every case conversion.
+
+**Consequences.** Results no longer depend on the machine's regional settings. This is the classic "Turkish I" problem, a reminder to test on the locales your users and colleagues actually have.

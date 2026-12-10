@@ -187,6 +187,13 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>${maven-surefire-plugin.version}</version>
                 <configuration>
+                    <!--
+                        Pin a neutral locale. RestAssured looks up its 4xx/5xx handler with
+                        "FAILURE".toLowerCase(), which yields "faılure" (dotless i) on a Turkish
+                        JVM, so every 4xx would throw HttpResponseException instead of returning
+                        the response. See docs/DECISIONS.md, ADR-014.
+                    -->
+                    <argLine>-Duser.language=en -Duser.country=US</argLine>
                     <includes>
                         <include>**/TestRunner.java</include>
                     </includes>
