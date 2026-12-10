@@ -12,6 +12,7 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import io.github.nihattekiner.framework.config.ConfigManager;
 import io.github.nihattekiner.framework.context.UiContext;
+import io.github.nihattekiner.framework.support.TestText;
 import io.github.nihattekiner.framework.ui.pages.CheckoutInformationPage;
 import org.assertj.core.api.SoftAssertions;
 
@@ -32,7 +33,7 @@ public class KnownDefectSteps {
 
     @When("the customer enters first name {string}, last name {string} and postal code {string}")
     public void theCustomerEntersCheckoutInformation(String firstName, String lastName, String postalCode) {
-        ui.checkoutInformationPage().enter(firstName, lastName, postalCode);
+        ui.checkoutInformationPage().enter(TestText.expand(firstName), TestText.expand(lastName), TestText.expand(postalCode));
     }
 
     @Then("the checkout form shows first name {string}, last name {string} and postal code {string}")

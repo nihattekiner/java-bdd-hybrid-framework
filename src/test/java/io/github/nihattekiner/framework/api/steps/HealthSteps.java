@@ -7,6 +7,9 @@ import io.cucumber.java.en.When;
 import io.github.nihattekiner.framework.api.services.HealthService;
 import io.github.nihattekiner.framework.context.ApiContext;
 
+/**
+ * Step definitions for the {@code /ping} health check ({@code health.feature}).
+ */
 public class HealthSteps {
 
     private final ApiContext api;

@@ -31,3 +31,18 @@ Feature: Known defects in restful-booker
   Scenario: A booking with check-out before check-in is rejected
     When the client creates a booking with check-in "2027-03-10" and check-out "2027-03-05"
     Then the response status is 400
+
+  @BUG-API-007
+  Scenario: A booking with a negative total price is rejected
+    When the client creates a booking with first name "Negative", last name "Price" and total price -100
+    Then the response status is 400
+
+  @BUG-API-008
+  Scenario: A booking with an impossible calendar date is rejected
+    When the client creates a booking with check-in "2027-13-45" and check-out "2027-14-50"
+    Then the response status is 400
+
+  @BUG-API-009
+  Scenario: A booking with text as the total price is rejected
+    When the client creates a booking with the text "abc" as total price
+    Then the response status is 400

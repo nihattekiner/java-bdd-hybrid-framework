@@ -7,6 +7,7 @@ import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -20,8 +21,12 @@ import io.github.nihattekiner.framework.api.models.BookingId;
 import io.github.nihattekiner.framework.api.models.CreatedBooking;
 import io.github.nihattekiner.framework.api.services.BookingService;
 import io.github.nihattekiner.framework.context.ApiContext;
+import io.github.nihattekiner.framework.support.TestText;
 import io.restassured.response.Response;
 
+/**
+ * Step definitions for creating, reading, searching, updating and deleting bookings ({@code booking.feature}).
+ */
 public class BookingSteps {
 
     private final ApiContext api;
@@ -63,6 +68,24 @@ public class BookingSteps {
         api.setLastResponse(bookingService.create(booking));
     }
 
+    @When("the client creates a booking without additional needs")
+    public void theClientCreatesABookingWithoutAdditionalNeeds() {
+        Booking booking = BookingDataFactory.randomBooking().toBuilder().additionalneeds(null).build();
+        api.setExpectedBooking(booking);
+        api.setLastResponse(bookingService.create(booking));
+    }
+
+    @When("the client creates a booking with first name {string}, last name {string} and total price {int}")
+    public void theClientCreatesABookingWithNamesAndPrice(String firstName, String lastName, int totalPrice) {
+        Booking booking = BookingDataFactory.randomBooking().toBuilder()
+                .firstname(TestText.expand(firstName))
+                .lastname(TestText.expand(lastName))
+                .totalprice(totalPrice)
+                .build();
+        api.setExpectedBooking(booking);
+        api.setLastResponse(bookingService.create(booking));
+    }
+
     @Then("the created booking contains the submitted details")
     public void theCreatedBookingContainsTheSubmittedDetails() {
         CreatedBooking created = api.response().as(CreatedBooking.class);
@@ -76,26 +99,60 @@ public class BookingSteps {
         api.setLastResponse(bookingService.get(api.requireBookingId()));
     }
 
+    @When("the client retrieves the booking as XML")
+    public void theClientRetrievesTheBookingAsXml() {
+        api.setLastResponse(bookingService.getAsXml(api.requireBookingId()));
+    }
+
+    @Then("the response is XML containing the booking's first name")
+    public void theResponseIsXmlWithFirstName() {
+        String body = api.response().getBody().asString().trim();
+        assertThat(body).as("XML body").startsWith("<")
+                .contains("<firstname>" + api.getExpectedBooking().getFirstname() + "</firstname>");
+    }
+
     @Then("the retrieved booking matches the created booking")
     public void theRetrievedBookingMatches() {
         assertThat(api.response().as(Booking.class)).usingRecursiveComparison().isEqualTo(api.getExpectedBooking());
     }
 
     /**
-     * The API documents checkin/checkout filters as "greater than or equal". Searching one day before the
-     * booking's own dates keeps this scenario about "is my booking in the filtered list" and independent
-     * of the exact boundary semantics.
+     * The filters return bookings that fall within the given dates: checkin on or after the checkin
+     * parameter, checkout on or before the checkout parameter (verified against the live API).
+     * Searching one day outside the booking's own dates keeps this scenario about "is my booking in the
+     * filtered list" and independent of the exact boundary semantics.
      */
     @When("the client searches booking ids by {string}")
     public void theClientSearchesBookingIdsBy(String filter) {
         Booking booking = api.getExpectedBooking();
         Map<String, ?> query = switch (filter) {
             case "name" -> Map.of("firstname", booking.getFirstname(), "lastname", booking.getLastname());
+            case "first name" -> Map.of("firstname", booking.getFirstname());
+            case "last name" -> Map.of("lastname", booking.getLastname());
             case "check-in date" -> Map.of("checkin", dayBefore(booking.getBookingdates().getCheckin()));
-            case "check-out date" -> Map.of("checkout", dayBefore(booking.getBookingdates().getCheckout()));
+            case "check-out date" -> Map.of("checkout", dayAfter(booking.getBookingdates().getCheckout()));
+            case "check-in and check-out dates" -> Map.of(
+                    "checkin", dayBefore(booking.getBookingdates().getCheckin()),
+                    "checkout", dayAfter(booking.getBookingdates().getCheckout()));
             default -> throw new IllegalArgumentException("Unknown booking filter: " + filter);
         };
         api.setLastResponse(bookingService.getIds(query));
+    }
+
+    @When("the client lists all booking ids")
+    public void theClientListsAllBookingIds() {
+        api.setLastResponse(bookingService.getIds(Map.of()));
+    }
+
+    @When("the client searches booking ids for a guest who does not exist")
+    public void theClientSearchesForAnUnknownGuest() {
+        String unknownName = "NoSuchGuest" + UUID.randomUUID().toString().replace("-", "");
+        api.setLastResponse(bookingService.getIds(Map.of("firstname", unknownName)));
+    }
+
+    @Then("the results are empty")
+    public void theResultsAreEmpty() {
+        assertThat(api.response().as(BookingId[].class)).as("booking ids returned").isEmpty();
     }
 
     @Then("the results include the created booking")
@@ -111,6 +168,18 @@ public class BookingSteps {
         Booking replacement = BookingDataFactory.randomBooking();
         api.setLastResponse(bookingService.update(api.requireBookingId(), replacement, AuthMode.VALID));
         api.setExpectedBooking(replacement);
+    }
+
+    @When("the client replaces the booking with new details using Basic authentication")
+    public void theClientReplacesTheBookingWithBasicAuth() {
+        Booking replacement = BookingDataFactory.randomBooking();
+        api.setLastResponse(bookingService.update(api.requireBookingId(), replacement, AuthMode.BASIC));
+        api.setExpectedBooking(replacement);
+    }
+
+    @When("the client sends an empty partial update")
+    public void theClientSendsAnEmptyPartialUpdate() {
+        api.setLastResponse(bookingService.partialUpdate(api.requireBookingId(), Map.of(), AuthMode.VALID));
     }
 
     @When("the client updates the booking with:")
@@ -162,6 +231,10 @@ public class BookingSteps {
 
     private static String dayBefore(String isoDate) {
         return LocalDate.parse(isoDate).minusDays(1).toString();
+    }
+
+    private static String dayAfter(String isoDate) {
+        return LocalDate.parse(isoDate).plusDays(1).toString();
     }
 
     /** Converts table strings to the JSON types the API expects. */

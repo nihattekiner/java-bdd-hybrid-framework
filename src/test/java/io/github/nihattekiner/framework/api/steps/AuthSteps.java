@@ -2,6 +2,8 @@ package io.github.nihattekiner.framework.api.steps;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.util.Map;
+
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import io.github.nihattekiner.framework.api.models.AuthResponse;
@@ -9,6 +11,9 @@ import io.github.nihattekiner.framework.api.services.AuthService;
 import io.github.nihattekiner.framework.config.ConfigManager;
 import io.github.nihattekiner.framework.context.ApiContext;
 
+/**
+ * Step definitions for {@code POST /auth} ({@code auth.feature}).
+ */
 public class AuthSteps {
 
     private final ApiContext api;
@@ -27,6 +32,11 @@ public class AuthSteps {
     @When("the client requests a token with username {string} and password {string}")
     public void theClientRequestsATokenWith(String username, String password) {
         api.setLastResponse(authService.createToken(username, password));
+    }
+
+    @When("the client requests a token with an empty body")
+    public void theClientRequestsATokenWithAnEmptyBody() {
+        api.setLastResponse(authService.createTokenWithBody(Map.of()));
     }
 
     @Then("an access token is returned")

@@ -85,7 +85,18 @@ public abstract class BasePage {
         wait.until(ExpectedConditions.urlContains(fragment));
     }
 
+    /** Returns the address currently shown in the browser. */
     public String currentUrl() {
         return driver.getCurrentUrl();
+    }
+
+    /** Reloads the current page, like pressing F5. */
+    public void refreshPage() {
+        driver.navigate().refresh();
+    }
+
+    /** Goes one page back in the browser history, like the browser's Back button. */
+    public void goBackInBrowser() {
+        driver.navigate().back();
     }
 }

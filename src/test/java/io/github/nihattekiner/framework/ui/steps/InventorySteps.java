@@ -10,7 +10,12 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import io.github.nihattekiner.framework.context.UiContext;
+import io.github.nihattekiner.framework.ui.pages.InventoryPage;
+import org.assertj.core.api.SoftAssertions;
 
+/**
+ * Step definitions for the product catalogue and product details page ({@code inventory.feature}).
+ */
 public class InventorySteps {
 
     private final UiContext ui;
@@ -46,6 +51,26 @@ public class InventorySteps {
         }
     }
 
+    @Then("the selected sort option is {string}")
+    public void theSelectedSortOptionIs(String option) {
+        assertThat(ui.inventoryPage().selectedSortOption()).isEqualTo(option);
+    }
+
+    @Then("the catalogue shows {int} products")
+    public void theCatalogueShowsProducts(int expectedCount) {
+        assertThat(ui.inventoryPage().productNames()).as("products in the catalogue").hasSize(expectedCount);
+    }
+
+    @Then("every product has a name, a price and an image")
+    public void everyProductHasANamePriceAndImage() {
+        InventoryPage page = ui.inventoryPage();
+        SoftAssertions softly = new SoftAssertions();
+        softly.assertThat(page.productNames()).as("names").allSatisfy(name -> assertThat(name).isNotBlank());
+        softly.assertThat(page.productPrices()).as("prices").allSatisfy(price -> assertThat(price).isPositive());
+        softly.assertThat(page.productImageSources()).as("images").allSatisfy(src -> assertThat(src).isNotBlank());
+        softly.assertAll();
+    }
+
     @When("the customer adds the following products to the cart:")
     public void theCustomerAddsProducts(List<String> products) {
         products.forEach(ui.inventoryPage()::addToCart);
@@ -56,9 +81,48 @@ public class InventorySteps {
         theCustomerAddsProducts(products);
     }
 
+    @When("the customer adds all products to the cart")
+    public void theCustomerAddsAllProducts() {
+        ui.inventoryPage().productNames().forEach(ui.inventoryPage()::addToCart);
+    }
+
     @When("the customer removes {string} from the catalogue")
     public void theCustomerRemovesFromTheCatalogue(String product) {
         ui.inventoryPage().removeFromCart(product);
+    }
+
+    @Then("the button of {string} reads {string}")
+    public void theButtonOfReads(String product, String expectedText) {
+        assertThat(ui.inventoryPage().buttonTextOf(product)).isEqualTo(expectedText);
+    }
+
+    @When("the customer opens the product {string}")
+    public void theCustomerOpensTheProduct(String product) {
+        ui.inventoryPage().openProduct(product);
+    }
+
+    @Then("the product details show {string} priced at {string}")
+    public void theProductDetailsShow(String name, String price) {
+        SoftAssertions softly = new SoftAssertions();
+        softly.assertThat(ui.productDetailsPage().name()).as("product name").isEqualTo(name);
+        softly.assertThat(ui.productDetailsPage().price()).as("product price").isEqualTo(price);
+        softly.assertAll();
+    }
+
+    @When("the customer adds the product to the cart from its details page")
+    public void theCustomerAddsFromDetailsPage() {
+        ui.productDetailsPage().addToCart();
+    }
+
+    @When("the customer goes back to the products")
+    public void theCustomerGoesBackToTheProducts() {
+        ui.productDetailsPage().backToProducts();
+    }
+
+    @When("the customer refreshes the page")
+    public void theCustomerRefreshesThePage() {
+        ui.header().refreshPage();
+        ui.inventoryPage().waitUntilLoaded();
     }
 
     @When("the customer opens the product catalogue directly")

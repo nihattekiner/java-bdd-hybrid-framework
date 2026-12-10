@@ -1,8 +1,8 @@
 @ui @known-bug
-Feature: Known defects in Swag Labs special-purpose accounts
-  Swag Labs ships accounts with deliberate defects. Each scenario below states the CORRECT
-  behaviour, so it fails while the defect exists. The tag @known-bug keeps them out of the
-  default run; every scenario is documented in docs/BUG_REPORTS.md under its BUG id.
+Feature: Known defects in Swag Labs
+  Each scenario below states the CORRECT behaviour, so it fails while the defect exists.
+  The tag @known-bug keeps them out of the default run; every scenario is documented in
+  docs/BUG_REPORTS.md under its BUG id.
 
   @BUG-UI-001
   Scenario: Every product shows its own image for problem_user
@@ -51,3 +51,36 @@ Feature: Known defects in Swag Labs special-purpose accounts
     Given the customer is on the login page
     When the customer signs in as "performance_glitch_user"
     Then the product catalogue is displayed within the acceptable sign-in time
+
+  @BUG-UI-007
+  Scenario: Checkout cannot be started with an empty cart
+    Given the customer is signed in as "standard_user"
+    And the customer opens the cart
+    When the customer clicks Checkout
+    Then the customer is on the cart page
+
+  @BUG-UI-008
+  Scenario: Checkout rejects a first name made only of spaces
+    Given the customer is signed in as "standard_user"
+    And the customer has added the following products to the cart:
+      | Sauce Labs Backpack |
+    And the customer proceeds to checkout
+    When the customer submits the checkout form with first name "[space][space][space]", last name "Doe" and postal code "34000"
+    Then the checkout error "Error: First Name is required" is shown
+
+  @BUG-UI-009
+  Scenario: Sorting works for error_user
+    Given the customer is signed in as "error_user"
+    When the customer sorts products by "Name (Z to A)"
+    Then the products are sorted by name in descending order
+
+  @BUG-UI-010
+  Scenario Outline: <user> can add every product to the cart
+    Given the customer is signed in as "<user>"
+    When the customer adds all products to the cart
+    Then the cart badge shows 6
+
+    Examples:
+      | user         |
+      | problem_user |
+      | error_user   |

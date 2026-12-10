@@ -34,6 +34,14 @@ public class CommonApiSteps {
                 .isIn(first, second);
     }
 
+    @Then("the response status is not a success")
+    public void theResponseStatusIsNotASuccess() {
+        Response response = api.response();
+        assertThat(response.statusCode())
+                .as("HTTP status, response body: %s", abbreviatedBody(response))
+                .matches(code -> code < 200 || code >= 300, "is not a 2xx status");
+    }
+
     @Then("the response matches the {string} schema")
     public void theResponseMatchesTheSchema(String schemaFile) {
         api.response().then().assertThat().body(matchesJsonSchemaInClasspath("schemas/" + schemaFile));

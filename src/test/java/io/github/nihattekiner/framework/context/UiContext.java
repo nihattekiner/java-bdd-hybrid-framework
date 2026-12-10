@@ -10,6 +10,7 @@ import io.github.nihattekiner.framework.ui.pages.CheckoutInformationPage;
 import io.github.nihattekiner.framework.ui.pages.CheckoutOverviewPage;
 import io.github.nihattekiner.framework.ui.pages.InventoryPage;
 import io.github.nihattekiner.framework.ui.pages.LoginPage;
+import io.github.nihattekiner.framework.ui.pages.ProductDetailsPage;
 
 /**
  * Per-scenario UI state, shared between step classes by PicoContainer.
@@ -22,6 +23,7 @@ public class UiContext {
 
     private LoginPage loginPage;
     private InventoryPage inventoryPage;
+    private ProductDetailsPage productDetailsPage;
     private CartPage cartPage;
     private CheckoutInformationPage checkoutInformationPage;
     private CheckoutOverviewPage checkoutOverviewPage;
@@ -42,6 +44,13 @@ public class UiContext {
             inventoryPage = new InventoryPage(DriverManager.getDriver());
         }
         return inventoryPage;
+    }
+
+    public ProductDetailsPage productDetailsPage() {
+        if (productDetailsPage == null) {
+            productDetailsPage = new ProductDetailsPage(DriverManager.getDriver());
+        }
+        return productDetailsPage;
     }
 
     public CartPage cartPage() {

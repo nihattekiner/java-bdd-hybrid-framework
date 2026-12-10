@@ -13,10 +13,16 @@ public class AuthService {
 
     private static final String AUTH = "/auth";
 
+    /** {@code POST /auth} with a username and password; returns the raw response. */
     public Response createToken(String username, String password) {
+        return createTokenWithBody(new AuthRequest(username, password));
+    }
+
+    /** {@code POST /auth} with any body, e.g. an empty JSON object, for negative tests. */
+    public Response createTokenWithBody(Object body) {
         return given()
                 .spec(SpecFactory.request())
-                .body(new AuthRequest(username, password))
+                .body(body)
                 .post(AUTH);
     }
 

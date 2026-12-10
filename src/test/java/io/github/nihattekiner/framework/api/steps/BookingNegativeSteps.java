@@ -58,6 +58,11 @@ public class BookingNegativeSteps {
         api.setLastResponse(bookingService.get(bookingId));
     }
 
+    @When("the client retrieves booking {string}")
+    public void theClientRetrievesBookingByRawId(String rawId) {
+        api.setLastResponse(bookingService.getByRawId(rawId));
+    }
+
     @When("the client deletes booking {int}")
     public void theClientDeletesBooking(int bookingId) {
         api.setLastResponse(bookingService.delete(bookingId, AuthMode.VALID));
@@ -68,6 +73,14 @@ public class BookingNegativeSteps {
         Map<String, Object> body = MAPPER.convertValue(BookingDataFactory.randomBooking(), new TypeReference<Map<String, Object>>() {
         });
         assertThat(body.remove(field)).as("field '%s' exists in the payload", field).isNotNull();
+        api.setLastResponse(bookingService.create(body));
+    }
+
+    @When("the client creates a booking with the text {string} as total price")
+    public void theClientCreatesABookingWithTextPrice(String text) {
+        Map<String, Object> body = MAPPER.convertValue(BookingDataFactory.randomBooking(), new TypeReference<Map<String, Object>>() {
+        });
+        body.put("totalprice", text);
         api.setLastResponse(bookingService.create(body));
     }
 
