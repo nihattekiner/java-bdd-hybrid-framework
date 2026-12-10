@@ -34,8 +34,9 @@ public final class SpecFactory {
         return new RequestSpecBuilder()
                 .setBaseUri(ConfigManager.apiBaseUrl())
                 .setContentType(ContentType.JSON)
-                // restful-booker answers 418 to POST /booking unless Accept is JSON
-                .setAccept(ContentType.JSON)
+                // restful-booker answers 418 to POST /booking unless Accept is exactly "application/json".
+                // ContentType.JSON would send "application/json, application/javascript, text/javascript, text/json".
+                .setAccept("application/json")
                 .setConfig(config)
                 .addFilter(new ExchangeRecorderFilter())
                 .build();
