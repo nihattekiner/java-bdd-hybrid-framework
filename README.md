@@ -437,9 +437,13 @@ In my previous roles I designed and maintained **BDD hybrid frameworks** for ent
 
 ### Screenshots
 
-| Allure overview | Failed scenario with screenshot |
-|---|---|
-| ![Allure overview](docs/images/allure-overview.png) | ![Failed scenario](docs/images/allure-failed-scenario.png) |
+**Allure overview:** the latest CI run on Chrome: 118 test cases, all passing ([open the live report](https://nihattekiner.github.io/java-bdd-hybrid-framework/)).
+
+![Allure overview of a CI run with 118 passing test cases](docs/images/allure-overview.png)
+
+**A failed scenario with evidence:** known defect `BUG-UI-001` (`problem_user` sees the same image for every product). The assertion message lists the duplicated image, and the screenshot taken automatically by the `@After` hook shows the defect.
+
+![Allure test result for BUG-UI-001 with the failure message and the attached screenshot](docs/images/allure-failed-scenario.png)
 
 ## License
 
