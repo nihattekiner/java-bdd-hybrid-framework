@@ -1,1 +1,1 @@
-{"reportName":"chrome","testRuns":[],"statistic":{"failed":0,"broken":0,"skipped":0,"passed":118,"unknown":0,"total":118},"time":{"start":1796935393368,"stop":1796935466480,"duration":73112,"minDuration":37,"maxDuration":12081,"sumDuration":285918}}
+{"reportName":"chrome","testRuns":[],"statistic":{"failed":0,"broken":0,"skipped":0,"passed":118,"unknown":0,"total":118},"time":{"start":1796978328002,"stop":1796978400549,"duration":72547,"minDuration":35,"maxDuration":12354,"sumDuration":286387}}
