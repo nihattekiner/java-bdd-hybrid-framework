@@ -1,1 +1,1 @@
-{"reportName":"firefox","testRuns":[],"statistic":{"failed":0,"broken":0,"skipped":0,"passed":73,"unknown":0,"total":73},"time":{"start":1797010991052,"stop":1797011170675,"duration":179623,"minDuration":5262,"maxDuration":26284,"sumDuration":712691}}
+{"reportName":"firefox","testRuns":[],"statistic":{"failed":0,"broken":0,"skipped":0,"passed":73,"unknown":0,"total":73},"time":{"start":1797093354265,"stop":1797093578336,"duration":224071,"minDuration":6330,"maxDuration":24584,"sumDuration":885939}}
