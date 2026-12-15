@@ -110,7 +110,7 @@ Format: *Context → Decision → Consequences*. Status of every record: **Accep
 
 ## ADR-012 · Allure 2 with history on GitHub Pages
 
-**Decision.** `allure-cucumber7-jvm` writes results. CI generates one report per browser with the Allure 2 CLI, restores the `history` folder from the previous `gh-pages` publication, and publishes with `peaceiris/actions-gh-pages`.
+**Decision.** `allure-cucumber7-jvm` writes results. CI generates one report per browser with the Allure 2 CLI, restores the `history` folder from the previous `gh-pages` publication, and force-pushes the result to the `gh-pages` branch with plain `git` (no third-party action, so no Node.js runtime to keep current).
 
 **Consequences.** Trend charts and retry history work without a dedicated Allure server. Allure 3 exists, but Allure 2 has the more mature Cucumber integration and history workflow today. Migration is a CLI swap, because the results format is shared.
 
