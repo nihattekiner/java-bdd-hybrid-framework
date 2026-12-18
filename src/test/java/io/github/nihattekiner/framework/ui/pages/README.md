@@ -13,6 +13,7 @@
 | `click(locator)` | Waits until the element can be clicked, then clicks; retries if something briefly covers it (e.g. the sliding menu). |
 | `type(locator, text)` | Clears the field and types the text (an empty text leaves the field empty). |
 | `text(locator)` | Returns the visible text of the element. |
+| `textOnceItReads(locator, expected)` | Waits (up to the explicit timeout) for the element to show the expected text, then returns what it shows. For text that changes after a re-render. |
 | `texts(locator)` | Returns the texts of all matching elements. |
 | `value(locator)` | Returns what is currently written inside an input field. |
 | `isPresent(locator)` | `true` if at least one such element exists, visible or not (no waiting). |
@@ -52,6 +53,7 @@ All waiting uses **explicit waits** (`WebDriverWait`): never `Thread.sleep`, nev
 | `productImageSources()` | The image address of every product. |
 | `priceOf(name)` | Price label of one product, e.g. "$29.99". |
 | `buttonTextOf(name)` | Text on the product's button: "Add to cart" or "Remove". |
+| `buttonTextOf(name, expected)` | Same, but gives the button time to change to the expected text first (used after going back to the catalogue). |
 | `addToCart(name)` / `removeFromCart(name)` | Clicks the product's button. |
 | `openProduct(name)` | Clicks the product name to open its details page. |
 

@@ -1,8 +1,12 @@
 package io.github.nihattekiner.framework.ui.components;
 
 import io.github.nihattekiner.framework.ui.pages.BasePage;
+import java.time.Duration;
 import org.openqa.selenium.By;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 /**
  * The header bar visible on every page after sign-in: the cart icon with its badge and the burger menu
@@ -46,26 +50,45 @@ public class HeaderComponent extends BasePage {
 
     /** Opens the burger menu and clicks "Logout". */
     public void logout() {
-        click(MENU_BUTTON);
+        openMenu();
         click(LOGOUT_LINK);
     }
 
     /** Opens the burger menu, clicks "Reset App State" and closes the menu. */
     public void resetAppState() {
-        click(MENU_BUTTON);
+        openMenu();
         click(RESET_LINK);
         click(CLOSE_MENU_BUTTON);
     }
 
     /** Opens the burger menu and clicks "All Items" (back to the catalogue). */
     public void openAllItems() {
-        click(MENU_BUTTON);
+        openMenu();
         click(ALL_ITEMS_LINK);
     }
 
     /** Opens the burger menu and returns where the "About" link points, without leaving the site. */
     public String aboutLinkTarget() {
-        click(MENU_BUTTON);
+        openMenu();
         return visible(ABOUT_LINK).getDomAttribute("href");
+    }
+
+    /**
+     * Clicks the burger button until the side menu is open (at most three times). Right after a
+     * page loads, the first click can land before the page has wired up the button and do nothing.
+     */
+    private void openMenu() {
+        WebDriverWait menuWait = new WebDriverWait(driver, Duration.ofSeconds(3));
+        for (int attempt = 1; ; attempt++) {
+            click(MENU_BUTTON);
+            try {
+                menuWait.until(ExpectedConditions.visibilityOfElementLocated(LOGOUT_LINK));
+                return;
+            } catch (TimeoutException e) {
+                if (attempt == 3) {
+                    throw e;
+                }
+            }
+        }
     }
 }

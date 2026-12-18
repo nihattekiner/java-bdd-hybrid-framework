@@ -7,6 +7,7 @@ import io.github.nihattekiner.framework.config.ConfigManager;
 import org.openqa.selenium.By;
 import org.openqa.selenium.ElementClickInterceptedException;
 import org.openqa.selenium.StaleElementReferenceException;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -61,6 +62,20 @@ public abstract class BasePage {
 
     protected String text(By locator) {
         return visible(locator).getText().trim();
+    }
+
+    /**
+     * Waits up to the explicit timeout for the element to show the expected text, then returns
+     * whatever it shows. Use it where the page re-renders after a click or navigation: an
+     * immediate read could catch the text from before the re-render.
+     */
+    protected String textOnceItReads(By locator, String expected) {
+        try {
+            wait.until(ExpectedConditions.textToBe(locator, expected));
+        } catch (TimeoutException e) {
+            // Fall through: the caller's assertion reports the text that is actually shown.
+        }
+        return text(locator);
     }
 
     protected List<String> texts(By locator) {

@@ -86,6 +86,15 @@ public class InventoryPage extends BasePage {
         return text(By.xpath(ITEM_CARD.formatted(productName) + "//button"));
     }
 
+    /**
+     * Returns the button text of one product, after giving it time to change to {@code expected}.
+     * After going back from the details page the catalogue re-renders, and an immediate read
+     * can still see the old button.
+     */
+    public String buttonTextOf(String productName, String expected) {
+        return textOnceItReads(By.xpath(ITEM_CARD.formatted(productName) + "//button"), expected);
+    }
+
     /** Clicks "Add to cart" for one product. */
     public void addToCart(String productName) {
         click(By.xpath(ITEM_CARD.formatted(productName) + "//button[starts-with(@id,'add-to-cart')]"));

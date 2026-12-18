@@ -93,7 +93,7 @@ public class InventorySteps {
 
     @Then("the button of {string} reads {string}")
     public void theButtonOfReads(String product, String expectedText) {
-        assertThat(ui.inventoryPage().buttonTextOf(product)).isEqualTo(expectedText);
+        assertThat(ui.inventoryPage().buttonTextOf(product, expectedText)).isEqualTo(expectedText);
     }
 
     @When("the customer opens the product {string}")
