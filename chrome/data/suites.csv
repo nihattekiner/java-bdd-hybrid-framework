@@ -1,0 +1,528 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"  As a hotel booking client
+  I want to create, find, change and cancel bookings
+  So that reservations always reflect what the guest asked for
+
+  Every scenario creates the booking it needs: the public API is shared and wiped periodically.
+  Input placeholders: [ax100] = ""a"" repeated 100 times.","127","Create a booking with an apostrophe","","Sat Jan 02 08:50:10 UTC 2027","passed","Sat Jan 02 08:50:10 UTC 2027","","Booking management","Create a booking with an apostrophe",""
+"  As an API consumer
+  I want to exchange credentials for a token
+  So that I can change bookings securely","158","No token is issued for both fields empty","","Sat Jan 02 08:50:09 UTC 2027","passed","Sat Jan 02 08:50:10 UTC 2027","","Authentication","No token is issued for both fields empty",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","2068","Sign-in is rejected for empty username","","Sat Jan 02 08:50:51 UTC 2027","passed","Sat Jan 02 08:50:53 UTC 2027","","Customer sign-in","Sign-in is rejected for empty username",""
+"  As a hotel booking client
+  I want to create, find, change and cancel bookings
+  So that reservations always reflect what the guest asked for
+
+  Every scenario creates the booking it needs: the public API is shared and wiped periodically.
+  Input placeholders: [ax100] = ""a"" repeated 100 times.","253","Find a booking by last name","","Sat Jan 02 08:50:10 UTC 2027","passed","Sat Jan 02 08:50:11 UTC 2027","","Booking management","Find a booking by last name",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","1616","Protected page /checkout-step-two.html requires sign-in","","Sat Jan 02 08:51:04 UTC 2027","passed","Sat Jan 02 08:51:06 UTC 2027","","Customer sign-in","Protected page /checkout-step-two.html requires sign-in",""
+"  As a hotel booking client
+  I want to create, find, change and cancel bookings
+  So that reservations always reflect what the guest asked for
+
+  Every scenario creates the booking it needs: the public API is shared and wiped periodically.
+  Input placeholders: [ax100] = ""a"" repeated 100 times.","355","Partially update a booking with PATCH","","Sat Jan 02 08:50:11 UTC 2027","passed","Sat Jan 02 08:50:11 UTC 2027","","Booking management","Partially update a booking with PATCH",""
+"  As a hotel booking client
+  I want to create, find, change and cancel bookings
+  So that reservations always reflect what the guest asked for
+
+  Every scenario creates the booking it needs: the public API is shared and wiped periodically.
+  Input placeholders: [ax100] = ""a"" repeated 100 times.","356","Partially update only the totalprice","","Sat Jan 02 08:50:11 UTC 2027","passed","Sat Jan 02 08:50:11 UTC 2027","","Booking management","Partially update only the totalprice",""
+"  As a customer with products in my cart
+  I want to enter my details and pay
+  So that I receive the products I chose
+
+  Input placeholders: [space] = one space character, [ax50] = ""a"" repeated 50 times.","2832","Cancelling on the information step returns to the cart","","Sat Jan 02 08:50:32 UTC 2027","passed","Sat Jan 02 08:50:34 UTC 2027","","Checkout","Cancelling on the information step returns to the cart",""
+"  As a customer with products in mind
+  I want to review and adjust my cart
+  So that I only pay for what I really want","12569","The cart lists the selected products with their prices","","Sat Jan 02 08:50:12 UTC 2027","passed","Sat Jan 02 08:50:25 UTC 2027","","Shopping cart","The cart lists the selected products with their prices",""
+"  As the owner of the booking service
+  I want unauthenticated changes to be refused and unknown bookings to be reported
+  So that guests' reservations cannot be altered by anyone else","360","A PATCH request with an invalid token is refused","","Sat Jan 02 08:50:12 UTC 2027","passed","Sat Jan 02 08:50:12 UTC 2027","","Booking access control and error handling","A PATCH request with an invalid token is refused",""
+"  As a signed-in customer
+  I want to browse, sort and pick products
+  So that I can find what I want quickly","2038","Removing the only product hides the cart badge","","Sat Jan 02 08:50:44 UTC 2027","passed","Sat Jan 02 08:50:46 UTC 2027","","Product catalogue","Removing the only product hides the cart badge",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","1994","The customer can sign in with the Enter key","","Sat Jan 02 08:51:02 UTC 2027","passed","Sat Jan 02 08:51:04 UTC 2027","","Customer sign-in","The customer can sign in with the Enter key",""
+"  As a hotel booking client
+  I want to create, find, change and cancel bookings
+  So that reservations always reflect what the guest asked for
+
+  Every scenario creates the booking it needs: the public API is shared and wiped periodically.
+  Input placeholders: [ax100] = ""a"" repeated 100 times.","125","Create a booking with 100-character names","","Sat Jan 02 08:50:10 UTC 2027","passed","Sat Jan 02 08:50:10 UTC 2027","","Booking management","Create a booking with 100-character names",""
+"  As a customer with products in my cart
+  I want to enter my details and pay
+  So that I receive the products I chose
+
+  Input placeholders: [space] = one space character, [ax50] = ""a"" repeated 50 times.","3560","Tax is 8% of the item total","","Sat Jan 02 08:50:33 UTC 2027","passed","Sat Jan 02 08:50:37 UTC 2027","","Checkout","Tax is 8% of the item total",""
+"  As a customer with products in my cart
+  I want to enter my details and pay
+  So that I receive the products I chose
+
+  Input placeholders: [space] = one space character, [ax50] = ""a"" repeated 50 times.","4225","Buying every product gives the correct totals","","Sat Jan 02 08:50:37 UTC 2027","passed","Sat Jan 02 08:50:41 UTC 2027","","Checkout","Buying every product gives the correct totals",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","1917","Sign-in is rejected for unknown user","","Sat Jan 02 08:50:54 UTC 2027","passed","Sat Jan 02 08:50:56 UTC 2027","","Customer sign-in","Sign-in is rejected for unknown user",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","1619","Protected page /inventory.html requires sign-in","","Sat Jan 02 08:51:03 UTC 2027","passed","Sat Jan 02 08:51:04 UTC 2027","","Customer sign-in","Protected page /inventory.html requires sign-in",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","1729","Protected page /checkout-complete.html requires sign-in","","Sat Jan 02 08:51:04 UTC 2027","passed","Sat Jan 02 08:51:06 UTC 2027","","Customer sign-in","Protected page /checkout-complete.html requires sign-in",""
+"  As a signed-in customer
+  I want to sign out, reset my state and move around with the menu
+  So that my account and cart are under my control","2633","The browser Back button does not reopen the catalogue after signing out","","Sat Jan 02 08:51:06 UTC 2027","passed","Sat Jan 02 08:51:09 UTC 2027","","Session and navigation","The browser Back button does not reopen the catalogue after signing out",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","2025","Accepted account ""error_user"" can sign in","","Sat Jan 02 08:50:49 UTC 2027","passed","Sat Jan 02 08:50:51 UTC 2027","","Customer sign-in","Accepted account ""error_user"" can sign in",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","1966","The login error can be dismissed","","Sat Jan 02 08:51:01 UTC 2027","passed","Sat Jan 02 08:51:03 UTC 2027","","Customer sign-in","The login error can be dismissed",""
+"  As a hotel booking client
+  I want to create, find, change and cancel bookings
+  So that reservations always reflect what the guest asked for
+
+  Every scenario creates the booking it needs: the public API is shared and wiped periodically.
+  Input placeholders: [ax100] = ""a"" repeated 100 times.","277","Find a booking by check-in date","","Sat Jan 02 08:50:10 UTC 2027","passed","Sat Jan 02 08:50:11 UTC 2027","","Booking management","Find a booking by check-in date",""
+"  As a signed-in customer
+  I want to browse, sort and pick products
+  So that I can find what I want quickly","2550","Customer sorts the catalogue by Price (low to high)","","Sat Jan 02 08:50:41 UTC 2027","passed","Sat Jan 02 08:50:44 UTC 2027","","Product catalogue","Customer sorts the catalogue by Price (low to high)",""
+"  As a hotel booking client
+  I want to create, find, change and cancel bookings
+  So that reservations always reflect what the guest asked for
+
+  Every scenario creates the booking it needs: the public API is shared and wiped periodically.
+  Input placeholders: [ax100] = ""a"" repeated 100 times.","118","Searching for a guest who has no booking returns an empty list","","Sat Jan 02 08:50:11 UTC 2027","passed","Sat Jan 02 08:50:11 UTC 2027","","Booking management","Searching for a guest who has no booking returns an empty list",""
+"  As the owner of the booking service
+  I want unauthenticated changes to be refused and unknown bookings to be reported
+  So that guests' reservations cannot be altered by anyone else","117","Requesting a booking that does not exist returns 404","","Sat Jan 02 08:50:12 UTC 2027","passed","Sat Jan 02 08:50:12 UTC 2027","","Booking access control and error handling","Requesting a booking that does not exist returns 404",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","2094","Sign-in is rejected for single-character password","","Sat Jan 02 08:50:55 UTC 2027","passed","Sat Jan 02 08:50:57 UTC 2027","","Customer sign-in","Sign-in is rejected for single-character password",""
+"  As an API consumer
+  I want to exchange credentials for a token
+  So that I can change bookings securely","2267","Valid credentials return an access token","","Sat Jan 02 08:50:07 UTC 2027","passed","Sat Jan 02 08:50:10 UTC 2027","","Authentication","Valid credentials return an access token",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","2093","Sign-in is rejected for username with leading space","","Sat Jan 02 08:50:57 UTC 2027","passed","Sat Jan 02 08:50:59 UTC 2027","","Customer sign-in","Sign-in is rejected for username with leading space",""
+"  As a customer with products in my cart
+  I want to enter my details and pay
+  So that I receive the products I chose
+
+  Input placeholders: [space] = one space character, [ax50] = ""a"" repeated 50 times.","3321","The checkout form accepts a postal code with letters","","Sat Jan 02 08:50:30 UTC 2027","passed","Sat Jan 02 08:50:33 UTC 2027","","Checkout","The checkout form accepts a postal code with letters",""
+"  As a hotel booking client
+  I want to create, find, change and cancel bookings
+  So that reservations always reflect what the guest asked for
+
+  Every scenario creates the booking it needs: the public API is shared and wiped periodically.
+  Input placeholders: [ax100] = ""a"" repeated 100 times.","269","Retrieve a booking by id","","Sat Jan 02 08:50:10 UTC 2027","passed","Sat Jan 02 08:50:10 UTC 2027","","Booking management","Retrieve a booking by id",""
+"  As a customer with products in mind
+  I want to review and adjust my cart
+  So that I only pay for what I really want","12475","Removing a product on the cart page","","Sat Jan 02 08:50:12 UTC 2027","passed","Sat Jan 02 08:50:25 UTC 2027","","Shopping cart","Removing a product on the cart page",""
+"  As a hotel booking client
+  I want to create, find, change and cancel bookings
+  So that reservations always reflect what the guest asked for
+
+  Every scenario creates the booking it needs: the public API is shared and wiped periodically.
+  Input placeholders: [ax100] = ""a"" repeated 100 times.","363","Replace a booking with PUT","","Sat Jan 02 08:50:11 UTC 2027","passed","Sat Jan 02 08:50:11 UTC 2027","","Booking management","Replace a booking with PUT",""
+"  As a signed-in customer
+  I want to browse, sort and pick products
+  So that I can find what I want quickly","4099","The catalogue lists six products, each with a name, a price and an image","","Sat Jan 02 08:50:37 UTC 2027","passed","Sat Jan 02 08:50:41 UTC 2027","","Product catalogue","The catalogue lists six products, each with a name, a price and an image",""
+"  As an API consumer
+  I want to exchange credentials for a token
+  So that I can change bookings securely","2105","No token is issued for an empty username","","Sat Jan 02 08:50:07 UTC 2027","passed","Sat Jan 02 08:50:09 UTC 2027","","Authentication","No token is issued for an empty username",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","1924","Accepted account ""visual_user"" can sign in","","Sat Jan 02 08:50:50 UTC 2027","passed","Sat Jan 02 08:50:52 UTC 2027","","Customer sign-in","Accepted account ""visual_user"" can sign in",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","2249","Sign-in is rejected for script tag","","Sat Jan 02 08:50:59 UTC 2027","passed","Sat Jan 02 08:51:01 UTC 2027","","Customer sign-in","Sign-in is rejected for script tag",""
+"  As a signed-in customer
+  I want to browse, sort and pick products
+  So that I can find what I want quickly","2182","The cart survives a page refresh","","Sat Jan 02 08:50:47 UTC 2027","passed","Sat Jan 02 08:50:49 UTC 2027","","Product catalogue","The cart survives a page refresh",""
+"  As a customer with products in my cart
+  I want to enter my details and pay
+  So that I receive the products I chose
+
+  Input placeholders: [space] = one space character, [ax50] = ""a"" repeated 50 times.","2764","The checkout form accepts Turkish characters","","Sat Jan 02 08:50:28 UTC 2027","passed","Sat Jan 02 08:50:30 UTC 2027","","Checkout","The checkout form accepts Turkish characters",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","1758","Protected page /cart.html requires sign-in","","Sat Jan 02 08:51:03 UTC 2027","passed","Sat Jan 02 08:51:05 UTC 2027","","Customer sign-in","Protected page /cart.html requires sign-in",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","1333","The password is masked while typing","","Sat Jan 02 08:51:01 UTC 2027","passed","Sat Jan 02 08:51:02 UTC 2027","","Customer sign-in","The password is masked while typing",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","1911","Sign-in is rejected for username with trailing space","","Sat Jan 02 08:50:57 UTC 2027","passed","Sat Jan 02 08:50:59 UTC 2027","","Customer sign-in","Sign-in is rejected for username with trailing space",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","2214","Sign-in is rejected for password in upper case","","Sat Jan 02 08:50:56 UTC 2027","passed","Sat Jan 02 08:50:58 UTC 2027","","Customer sign-in","Sign-in is rejected for password in upper case",""
+"  As a customer with products in mind
+  I want to review and adjust my cart
+  So that I only pay for what I really want","12252","Removing every product leaves an empty cart","","Sat Jan 02 08:50:12 UTC 2027","passed","Sat Jan 02 08:50:24 UTC 2027","","Shopping cart","Removing every product leaves an empty cart",""
+"  As a hotel booking client
+  I want to create, find, change and cancel bookings
+  So that reservations always reflect what the guest asked for
+
+  Every scenario creates the booking it needs: the public API is shared and wiped periodically.
+  Input placeholders: [ax100] = ""a"" repeated 100 times.","352","A PATCH with an empty body changes nothing","","Sat Jan 02 08:50:11 UTC 2027","passed","Sat Jan 02 08:50:11 UTC 2027","","Booking management","A PATCH with an empty body changes nothing",""
+"  As a hotel booking client
+  I want to create, find, change and cancel bookings
+  So that reservations always reflect what the guest asked for
+
+  Every scenario creates the booking it needs: the public API is shared and wiped periodically.
+  Input placeholders: [ax100] = ""a"" repeated 100 times.","295","Create a booking without the optional additional needs","","Sat Jan 02 08:50:10 UTC 2027","passed","Sat Jan 02 08:50:10 UTC 2027","","Booking management","Create a booking without the optional additional needs",""
+"  As the owner of the booking service
+  I want unauthenticated changes to be refused and unknown bookings to be reported
+  So that guests' reservations cannot be altered by anyone else","340","A PUT request with an invalid token is refused","","Sat Jan 02 08:50:11 UTC 2027","passed","Sat Jan 02 08:50:12 UTC 2027","","Booking access control and error handling","A PUT request with an invalid token is refused",""
+"  As a signed-in customer
+  I want to browse, sort and pick products
+  So that I can find what I want quickly","1981","Removing a product from the catalogue updates the cart badge","","Sat Jan 02 08:50:44 UTC 2027","passed","Sat Jan 02 08:50:46 UTC 2027","","Product catalogue","Removing a product from the catalogue updates the cart badge",""
+"  As a signed-in customer
+  I want to browse, sort and pick products
+  So that I can find what I want quickly","3202","Cart badge reflects the number of added products","","Sat Jan 02 08:50:42 UTC 2027","passed","Sat Jan 02 08:50:46 UTC 2027","","Product catalogue","Cart badge reflects the number of added products",""
+"  As a hotel booking client
+  I want to create, find, change and cancel bookings
+  So that reservations always reflect what the guest asked for
+
+  Every scenario creates the booking it needs: the public API is shared and wiped periodically.
+  Input placeholders: [ax100] = ""a"" repeated 100 times.","238","Find a booking by check-in and check-out dates","","Sat Jan 02 08:50:11 UTC 2027","passed","Sat Jan 02 08:50:11 UTC 2027","","Booking management","Find a booking by check-in and check-out dates",""
+"  As an API consumer
+  I want to exchange credentials for a token
+  So that I can change bookings securely","147","No token is issued for an empty request body","","Sat Jan 02 08:50:10 UTC 2027","passed","Sat Jan 02 08:50:10 UTC 2027","","Authentication","No token is issued for an empty request body",""
+"  As an API consumer
+  I want to exchange credentials for a token
+  So that I can change bookings securely","138","No token is issued for the username in uppercase","","Sat Jan 02 08:50:09 UTC 2027","passed","Sat Jan 02 08:50:10 UTC 2027","","Authentication","No token is issued for the username in uppercase",""
+"  As a hotel booking client
+  I want to create, find, change and cancel bookings
+  So that reservations always reflect what the guest asked for
+
+  Every scenario creates the booking it needs: the public API is shared and wiped periodically.
+  Input placeholders: [ax100] = ""a"" repeated 100 times.","347","Cancel a booking","","Sat Jan 02 08:50:11 UTC 2027","passed","Sat Jan 02 08:50:12 UTC 2027","","Booking management","Cancel a booking",""
+"  As a hotel booking client
+  I want to create, find, change and cancel bookings
+  So that reservations always reflect what the guest asked for
+
+  Every scenario creates the booking it needs: the public API is shared and wiped periodically.
+  Input placeholders: [ax100] = ""a"" repeated 100 times.","134","Create a booking with a large total price","","Sat Jan 02 08:50:10 UTC 2027","passed","Sat Jan 02 08:50:10 UTC 2027","","Booking management","Create a booking with a large total price",""
+"  As an API consumer
+  I want to exchange credentials for a token
+  So that I can change bookings securely","152","No token is issued for an empty password","","Sat Jan 02 08:50:09 UTC 2027","passed","Sat Jan 02 08:50:10 UTC 2027","","Authentication","No token is issued for an empty password",""
+"  As the owner of the booking service
+  I want unauthenticated changes to be refused and unknown bookings to be reported
+  So that guests' reservations cannot be altered by anyone else","345","A PUT request with no token is refused","","Sat Jan 02 08:50:11 UTC 2027","passed","Sat Jan 02 08:50:12 UTC 2027","","Booking access control and error handling","A PUT request with no token is refused",""
+"  As an API consumer
+  I want to exchange credentials for a token
+  So that I can change bookings securely","2114","No token is issued for a wrong password","","Sat Jan 02 08:50:07 UTC 2027","passed","Sat Jan 02 08:50:09 UTC 2027","","Authentication","No token is issued for a wrong password",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","1998","Sign-in is rejected for password with trailing space","","Sat Jan 02 08:50:58 UTC 2027","passed","Sat Jan 02 08:51:00 UTC 2027","","Customer sign-in","Sign-in is rejected for password with trailing space",""
+"  As an API consumer
+  I want to exchange credentials for a token
+  So that I can change bookings securely","132","No token is issued for an SQL injection attempt","","Sat Jan 02 08:50:10 UTC 2027","passed","Sat Jan 02 08:50:10 UTC 2027","","Authentication","No token is issued for an SQL injection attempt",""
+"  As the owner of the booking service
+  I want unauthenticated changes to be refused and unknown bookings to be reported
+  So that guests' reservations cannot be altered by anyone else","336","A DELETE request with no token is refused","","Sat Jan 02 08:50:12 UTC 2027","passed","Sat Jan 02 08:50:12 UTC 2027","","Booking access control and error handling","A DELETE request with no token is refused",""
+"  As a signed-in customer
+  I want to browse, sort and pick products
+  So that I can find what I want quickly","3224","Adding every product shows six on the cart badge","","Sat Jan 02 08:50:44 UTC 2027","passed","Sat Jan 02 08:50:47 UTC 2027","","Product catalogue","Adding every product shows six on the cart badge",""
+"  As a customer with products in mind
+  I want to review and adjust my cart
+  So that I only pay for what I really want","2349","An empty cart shows no products","","Sat Jan 02 08:50:24 UTC 2027","passed","Sat Jan 02 08:50:27 UTC 2027","","Shopping cart","An empty cart shows no products",""
+"  As a customer with products in mind
+  I want to review and adjust my cart
+  So that I only pay for what I really want","12099","Continue Shopping returns to the catalogue and keeps the cart","","Sat Jan 02 08:50:12 UTC 2027","passed","Sat Jan 02 08:50:24 UTC 2027","","Shopping cart","Continue Shopping returns to the catalogue and keeps the cart",""
+"  As an API consumer
+  I want a health endpoint
+  So that I can tell whether the booking service is available before using it","122","Health check reports the service is up","","Sat Jan 02 08:50:12 UTC 2027","passed","Sat Jan 02 08:50:12 UTC 2027","","Service health","Health check reports the service is up",""
+"  As a signed-in customer
+  I want to sign out, reset my state and move around with the menu
+  So that my account and cart are under my control","1764","""About"" in the menu points to the Sauce Labs website","","Sat Jan 02 08:51:08 UTC 2027","passed","Sat Jan 02 08:51:10 UTC 2027","","Session and navigation","""About"" in the menu points to the Sauce Labs website",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","1878","Sign-in is rejected for single-character username","","Sat Jan 02 08:50:55 UTC 2027","passed","Sat Jan 02 08:50:57 UTC 2027","","Customer sign-in","Sign-in is rejected for single-character username",""
+"  As a hotel booking client
+  I want to create, find, change and cancel bookings
+  So that reservations always reflect what the guest asked for
+
+  Every scenario creates the booking it needs: the public API is shared and wiped periodically.
+  Input placeholders: [ax100] = ""a"" repeated 100 times.","366","Create a booking","","Sat Jan 02 08:50:10 UTC 2027","passed","Sat Jan 02 08:50:10 UTC 2027","","Booking management","Create a booking",""
+"  As a customer with products in my cart
+  I want to enter my details and pay
+  So that I receive the products I chose
+
+  Input placeholders: [space] = one space character, [ax50] = ""a"" repeated 50 times.","3054","Checkout is blocked when the postal code is missing","","Sat Jan 02 08:50:25 UTC 2027","passed","Sat Jan 02 08:50:28 UTC 2027","","Checkout","Checkout is blocked when the postal code is missing",""
+"  As the owner of the booking service
+  I want unauthenticated changes to be refused and unknown bookings to be reported
+  So that guests' reservations cannot be altered by anyone else","116","Requesting a booking with a non-numeric id returns 404","","Sat Jan 02 08:50:12 UTC 2027","passed","Sat Jan 02 08:50:12 UTC 2027","","Booking access control and error handling","Requesting a booking with a non-numeric id returns 404",""
+"  As a hotel booking client
+  I want to create, find, change and cancel bookings
+  So that reservations always reflect what the guest asked for
+
+  Every scenario creates the booking it needs: the public API is shared and wiped periodically.
+  Input placeholders: [ax100] = ""a"" repeated 100 times.","361","Partially update only the lastname","","Sat Jan 02 08:50:11 UTC 2027","passed","Sat Jan 02 08:50:11 UTC 2027","","Booking management","Partially update only the lastname",""
+"  As a customer with products in my cart
+  I want to enter my details and pay
+  So that I receive the products I chose
+
+  Input placeholders: [space] = one space character, [ax50] = ""a"" repeated 50 times.","4224","Back Home after an order returns to an empty catalogue","","Sat Jan 02 08:50:37 UTC 2027","passed","Sat Jan 02 08:50:41 UTC 2027","","Checkout","Back Home after an order returns to an empty catalogue",""
+"  As a signed-in customer
+  I want to browse, sort and pick products
+  So that I can find what I want quickly","3345","The product details page shows the same name and price as the catalogue","","Sat Jan 02 08:50:46 UTC 2027","passed","Sat Jan 02 08:50:49 UTC 2027","","Product catalogue","The product details page shows the same name and price as the catalogue",""
+"  As a hotel booking client
+  I want to create, find, change and cancel bookings
+  So that reservations always reflect what the guest asked for
+
+  Every scenario creates the booking it needs: the public API is shared and wiped periodically.
+  Input placeholders: [ax100] = ""a"" repeated 100 times.","339","Find a booking by check-out date","","Sat Jan 02 08:50:11 UTC 2027","passed","Sat Jan 02 08:50:11 UTC 2027","","Booking management","Find a booking by check-out date",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","1672","Sign-in is rejected for both fields empty","","Sat Jan 02 08:50:53 UTC 2027","passed","Sat Jan 02 08:50:55 UTC 2027","","Customer sign-in","Sign-in is rejected for both fields empty",""
+"  As a hotel booking client
+  I want to create, find, change and cancel bookings
+  So that reservations always reflect what the guest asked for
+
+  Every scenario creates the booking it needs: the public API is shared and wiped periodically.
+  Input placeholders: [ax100] = ""a"" repeated 100 times.","253","Find a booking by name","","Sat Jan 02 08:50:10 UTC 2027","passed","Sat Jan 02 08:50:10 UTC 2027","","Booking management","Find a booking by name",""
+"  As a signed-in customer
+  I want to sign out, reset my state and move around with the menu
+  So that my account and cart are under my control","2664","""All Items"" in the menu returns to the catalogue","","Sat Jan 02 08:51:06 UTC 2027","passed","Sat Jan 02 08:51:09 UTC 2027","","Session and navigation","""All Items"" in the menu returns to the catalogue",""
+"  As a signed-in customer
+  I want to browse, sort and pick products
+  So that I can find what I want quickly","2481","Customer sorts the catalogue by Name (Z to A)","","Sat Jan 02 08:50:41 UTC 2027","passed","Sat Jan 02 08:50:44 UTC 2027","","Product catalogue","Customer sorts the catalogue by Name (Z to A)",""
+"  As the owner of the booking service
+  I want unauthenticated changes to be refused and unknown bookings to be reported
+  So that guests' reservations cannot be altered by anyone else","377","A PATCH request with no token is refused","","Sat Jan 02 08:50:11 UTC 2027","passed","Sat Jan 02 08:50:12 UTC 2027","","Booking access control and error handling","A PATCH request with no token is refused",""
+"  As a hotel booking client
+  I want to create, find, change and cancel bookings
+  So that reservations always reflect what the guest asked for
+
+  Every scenario creates the booking it needs: the public API is shared and wiped periodically.
+  Input placeholders: [ax100] = ""a"" repeated 100 times.","291","Create a booking with Turkish characters","","Sat Jan 02 08:50:10 UTC 2027","passed","Sat Jan 02 08:50:10 UTC 2027","","Booking management","Create a booking with Turkish characters",""
+"  As a signed-in customer
+  I want to sign out, reset my state and move around with the menu
+  So that my account and cart are under my control","3335","Signing out ends the session","","Sat Jan 02 08:51:05 UTC 2027","passed","Sat Jan 02 08:51:08 UTC 2027","","Session and navigation","Signing out ends the session",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","2149","Sign-in is rejected for whitespace-only username","","Sat Jan 02 08:50:58 UTC 2027","passed","Sat Jan 02 08:51:00 UTC 2027","","Customer sign-in","Sign-in is rejected for whitespace-only username",""
+"  As a customer with products in my cart
+  I want to enter my details and pay
+  So that I receive the products I chose
+
+  Input placeholders: [space] = one space character, [ax50] = ""a"" repeated 50 times.","2985","The checkout form accepts single-character values","","Sat Jan 02 08:50:30 UTC 2027","passed","Sat Jan 02 08:50:33 UTC 2027","","Checkout","The checkout form accepts single-character values",""
+"  As a signed-in customer
+  I want to browse, sort and pick products
+  So that I can find what I want quickly","2911","The product button switches between ""Add to cart"" and ""Remove""","","Sat Jan 02 08:50:46 UTC 2027","passed","Sat Jan 02 08:50:49 UTC 2027","","Product catalogue","The product button switches between ""Add to cart"" and ""Remove""",""
+"  As a customer with products in my cart
+  I want to enter my details and pay
+  So that I receive the products I chose
+
+  Input placeholders: [space] = one space character, [ax50] = ""a"" repeated 50 times.","3567","Checkout is blocked when the first name is missing","","Sat Jan 02 08:50:24 UTC 2027","passed","Sat Jan 02 08:50:28 UTC 2027","","Checkout","Checkout is blocked when the first name is missing",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","1731","Protected page /checkout-step-one.html requires sign-in","","Sat Jan 02 08:51:04 UTC 2027","passed","Sat Jan 02 08:51:06 UTC 2027","","Customer sign-in","Protected page /checkout-step-one.html requires sign-in",""
+"  As a customer with products in my cart
+  I want to enter my details and pay
+  So that I receive the products I chose
+
+  Input placeholders: [space] = one space character, [ax50] = ""a"" repeated 50 times.","2661","The checkout error can be dismissed","","Sat Jan 02 08:50:28 UTC 2027","passed","Sat Jan 02 08:50:30 UTC 2027","","Checkout","The checkout error can be dismissed",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","1698","Protected page /inventory-item.html?id=4 requires sign-in","","Sat Jan 02 08:51:03 UTC 2027","passed","Sat Jan 02 08:51:04 UTC 2027","","Customer sign-in","Protected page /inventory-item.html?id=4 requires sign-in",""
+"  As a customer with products in my cart
+  I want to enter my details and pay
+  So that I receive the products I chose
+
+  Input placeholders: [space] = one space character, [ax50] = ""a"" repeated 50 times.","3371","Cancelling on the overview returns to the catalogue and keeps the cart","","Sat Jan 02 08:50:34 UTC 2027","passed","Sat Jan 02 08:50:37 UTC 2027","","Checkout","Cancelling on the overview returns to the catalogue and keeps the cart",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","2204","Sign-in is rejected for non-ASCII username","","Sat Jan 02 08:51:00 UTC 2027","passed","Sat Jan 02 08:51:03 UTC 2027","","Customer sign-in","Sign-in is rejected for non-ASCII username",""
+"  As a customer with products in my cart
+  I want to enter my details and pay
+  So that I receive the products I chose
+
+  Input placeholders: [space] = one space character, [ax50] = ""a"" repeated 50 times.","3578","The overview lists the products being bought","","Sat Jan 02 08:50:33 UTC 2027","passed","Sat Jan 02 08:50:37 UTC 2027","","Checkout","The overview lists the products being bought",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","1847","Sign-in is rejected for wrong password","","Sat Jan 02 08:50:53 UTC 2027","passed","Sat Jan 02 08:50:55 UTC 2027","","Customer sign-in","Sign-in is rejected for wrong password",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","2632","Sign-in is rejected for 300-character username","","Sat Jan 02 08:51:00 UTC 2027","passed","Sat Jan 02 08:51:03 UTC 2027","","Customer sign-in","Sign-in is rejected for 300-character username",""
+"  As an API consumer
+  I want to exchange credentials for a token
+  So that I can change bookings securely","141","No token is issued for a single-character password","","Sat Jan 02 08:50:10 UTC 2027","passed","Sat Jan 02 08:50:10 UTC 2027","","Authentication","No token is issued for a single-character password",""
+"  As the owner of the booking service
+  I want unauthenticated changes to be refused and unknown bookings to be reported
+  So that guests' reservations cannot be altered by anyone else","368","A DELETE request with an invalid token is refused","","Sat Jan 02 08:50:12 UTC 2027","passed","Sat Jan 02 08:50:12 UTC 2027","","Booking access control and error handling","A DELETE request with an invalid token is refused",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","2365","Accepted account ""problem_user"" can sign in","","Sat Jan 02 08:50:49 UTC 2027","passed","Sat Jan 02 08:50:51 UTC 2027","","Customer sign-in","Accepted account ""problem_user"" can sign in",""
+"  As a signed-in customer
+  I want to browse, sort and pick products
+  So that I can find what I want quickly","2592","Customer sorts the catalogue by Name (A to Z)","","Sat Jan 02 08:50:40 UTC 2027","passed","Sat Jan 02 08:50:42 UTC 2027","","Product catalogue","Customer sorts the catalogue by Name (A to Z)",""
+"  As a customer with products in my cart
+  I want to enter my details and pay
+  So that I receive the products I chose
+
+  Input placeholders: [space] = one space character, [ax50] = ""a"" repeated 50 times.","3252","Checkout is blocked when every field is missing","","Sat Jan 02 08:50:27 UTC 2027","passed","Sat Jan 02 08:50:30 UTC 2027","","Checkout","Checkout is blocked when every field is missing",""
+"  As a customer with products in my cart
+  I want to enter my details and pay
+  So that I receive the products I chose
+
+  Input placeholders: [space] = one space character, [ax50] = ""a"" repeated 50 times.","3377","The checkout form accepts 50-character names","","Sat Jan 02 08:50:30 UTC 2027","passed","Sat Jan 02 08:50:34 UTC 2027","","Checkout","The checkout form accepts 50-character names",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","2148","Sign-in is rejected for SQL injection","","Sat Jan 02 08:50:59 UTC 2027","passed","Sat Jan 02 08:51:01 UTC 2027","","Customer sign-in","Sign-in is rejected for SQL injection",""
+"  As a hotel booking client
+  I want to create, find, change and cancel bookings
+  So that reservations always reflect what the guest asked for
+
+  Every scenario creates the booking it needs: the public API is shared and wiped periodically.
+  Input placeholders: [ax100] = ""a"" repeated 100 times.","248","Retrieve a booking as XML","","Sat Jan 02 08:50:10 UTC 2027","passed","Sat Jan 02 08:50:10 UTC 2027","","Booking management","Retrieve a booking as XML",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","1985","Sign-in is rejected for empty password","","Sat Jan 02 08:50:52 UTC 2027","passed","Sat Jan 02 08:50:54 UTC 2027","","Customer sign-in","Sign-in is rejected for empty password",""
+"  As the owner of the booking service
+  I want unauthenticated changes to be refused and unknown bookings to be reported
+  So that guests' reservations cannot be altered by anyone else","347","Deleting the same booking twice does not succeed the second time","","Sat Jan 02 08:50:12 UTC 2027","passed","Sat Jan 02 08:50:12 UTC 2027","","Booking access control and error handling","Deleting the same booking twice does not succeed the second time",""
+"  As a signed-in customer
+  I want to browse, sort and pick products
+  So that I can find what I want quickly","2433","Customer sorts the catalogue by Price (high to low)","","Sat Jan 02 08:50:41 UTC 2027","passed","Sat Jan 02 08:50:44 UTC 2027","","Product catalogue","Customer sorts the catalogue by Price (high to low)",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","1915","Sign-in is rejected for username in upper case","","Sat Jan 02 08:50:56 UTC 2027","passed","Sat Jan 02 08:50:58 UTC 2027","","Customer sign-in","Sign-in is rejected for username in upper case",""
+"  As a hotel booking client
+  I want to create, find, change and cancel bookings
+  So that reservations always reflect what the guest asked for
+
+  Every scenario creates the booking it needs: the public API is shared and wiped periodically.
+  Input placeholders: [ax100] = ""a"" repeated 100 times.","282","Create a booking with a total price of zero","","Sat Jan 02 08:50:10 UTC 2027","passed","Sat Jan 02 08:50:10 UTC 2027","","Booking management","Create a booking with a total price of zero",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","2019","Locked-out account is denied access with a clear message","","Sat Jan 02 08:50:51 UTC 2027","passed","Sat Jan 02 08:50:53 UTC 2027","","Customer sign-in","Locked-out account is denied access with a clear message",""
+"  As a hotel booking client
+  I want to create, find, change and cancel bookings
+  So that reservations always reflect what the guest asked for
+
+  Every scenario creates the booking it needs: the public API is shared and wiped periodically.
+  Input placeholders: [ax100] = ""a"" repeated 100 times.","348","Replace a booking with PUT using Basic authentication instead of a token","","Sat Jan 02 08:50:11 UTC 2027","passed","Sat Jan 02 08:50:11 UTC 2027","","Booking management","Replace a booking with PUT using Basic authentication instead of a token",""
+"  As a hotel booking client
+  I want to create, find, change and cancel bookings
+  So that reservations always reflect what the guest asked for
+
+  Every scenario creates the booking it needs: the public API is shared and wiped periodically.
+  Input placeholders: [ax100] = ""a"" repeated 100 times.","248","Find a booking by first name","","Sat Jan 02 08:50:10 UTC 2027","passed","Sat Jan 02 08:50:11 UTC 2027","","Booking management","Find a booking by first name",""
+"  As a customer with products in my cart
+  I want to enter my details and pay
+  So that I receive the products I chose
+
+  Input placeholders: [space] = one space character, [ax50] = ""a"" repeated 50 times.","2926","Checkout is blocked when the last name is missing","","Sat Jan 02 08:50:25 UTC 2027","passed","Sat Jan 02 08:50:28 UTC 2027","","Checkout","Checkout is blocked when the last name is missing",""
+"  As an API consumer
+  I want to exchange credentials for a token
+  So that I can change bookings securely","2110","No token is issued for an unknown username","","Sat Jan 02 08:50:07 UTC 2027","passed","Sat Jan 02 08:50:09 UTC 2027","","Authentication","No token is issued for an unknown username",""
+"  As a customer with products in my cart
+  I want to enter my details and pay
+  So that I receive the products I chose
+
+  Input placeholders: [space] = one space character, [ax50] = ""a"" repeated 50 times.","3503","Customer completes a purchase","","Sat Jan 02 08:50:34 UTC 2027","passed","Sat Jan 02 08:50:38 UTC 2027","","Checkout","Customer completes a purchase",""
+"  As a hotel booking client
+  I want to create, find, change and cancel bookings
+  So that reservations always reflect what the guest asked for
+
+  Every scenario creates the booking it needs: the public API is shared and wiped periodically.
+  Input placeholders: [ax100] = ""a"" repeated 100 times.","422","List all booking ids","","Sat Jan 02 08:50:10 UTC 2027","passed","Sat Jan 02 08:50:11 UTC 2027","","Booking management","List all booking ids",""
+"  As a hotel booking client
+  I want to create, find, change and cancel bookings
+  So that reservations always reflect what the guest asked for
+
+  Every scenario creates the booking it needs: the public API is shared and wiped periodically.
+  Input placeholders: [ax100] = ""a"" repeated 100 times.","365","Partially update only the depositpaid","","Sat Jan 02 08:50:11 UTC 2027","passed","Sat Jan 02 08:50:11 UTC 2027","","Booking management","Partially update only the depositpaid",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","6935","Accepted account ""performance_glitch_user"" can sign in","","Sat Jan 02 08:50:49 UTC 2027","passed","Sat Jan 02 08:50:56 UTC 2027","","Customer sign-in","Accepted account ""performance_glitch_user"" can sign in",""
+"  As a signed-in customer
+  I want to browse, sort and pick products
+  So that I can find what I want quickly","1974","The catalogue is sorted by name from A to Z by default","","Sat Jan 02 08:50:38 UTC 2027","passed","Sat Jan 02 08:50:40 UTC 2027","","Product catalogue","The catalogue is sorted by name from A to Z by default",""
+"  As a signed-in customer
+  I want to sign out, reset my state and move around with the menu
+  So that my account and cart are under my control","2844","Resetting the app state empties the cart","","Sat Jan 02 08:51:06 UTC 2027","passed","Sat Jan 02 08:51:09 UTC 2027","","Session and navigation","Resetting the app state empties the cart",""
+"  As a signed-in customer
+  I want to browse, sort and pick products
+  So that I can find what I want quickly","2299","A product can be added to the cart from its details page","","Sat Jan 02 08:50:46 UTC 2027","passed","Sat Jan 02 08:50:48 UTC 2027","","Product catalogue","A product can be added to the cart from its details page",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","2229","Accepted account ""standard_user"" can sign in","","Sat Jan 02 08:50:48 UTC 2027","passed","Sat Jan 02 08:50:50 UTC 2027","","Customer sign-in","Accepted account ""standard_user"" can sign in",""
+"  As a customer with products in my cart
+  I want to enter my details and pay
+  So that I receive the products I chose
+
+  Input placeholders: [space] = one space character, [ax50] = ""a"" repeated 50 times.","3486","The checkout form accepts an apostrophe and a hyphen","","Sat Jan 02 08:50:28 UTC 2027","passed","Sat Jan 02 08:50:32 UTC 2027","","Checkout","The checkout form accepts an apostrophe and a hyphen",""

@@ -1,0 +1,318 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"  As a signed-in customer
+  I want to browse, sort and pick products
+  So that I can find what I want quickly","9624","Customer sorts the catalogue by Name (Z to A)","","Sat Jan 02 08:51:25 UTC 2027","passed","Sat Jan 02 08:51:35 UTC 2027","","Product catalogue","Customer sorts the catalogue by Name (Z to A)",""
+"  As a customer with products in my cart
+  I want to enter my details and pay
+  So that I receive the products I chose
+
+  Input placeholders: [space] = one space character, [ax50] = ""a"" repeated 50 times.","9063","The checkout form accepts 50-character names","","Sat Jan 02 08:50:55 UTC 2027","passed","Sat Jan 02 08:51:04 UTC 2027","","Checkout","The checkout form accepts 50-character names",""
+"  As a customer with products in mind
+  I want to review and adjust my cart
+  So that I only pay for what I really want","28641","The cart lists the selected products with their prices","","Sat Jan 02 08:50:06 UTC 2027","passed","Sat Jan 02 08:50:34 UTC 2027","","Shopping cart","The cart lists the selected products with their prices",""
+"  As a signed-in customer
+  I want to browse, sort and pick products
+  So that I can find what I want quickly","8468","The catalogue is sorted by name from A to Z by default","","Sat Jan 02 08:51:17 UTC 2027","passed","Sat Jan 02 08:51:25 UTC 2027","","Product catalogue","The catalogue is sorted by name from A to Z by default",""
+"  As a customer with products in my cart
+  I want to enter my details and pay
+  So that I receive the products I chose
+
+  Input placeholders: [space] = one space character, [ax50] = ""a"" repeated 50 times.","11012","The overview lists the products being bought","","Sat Jan 02 08:50:59 UTC 2027","passed","Sat Jan 02 08:51:10 UTC 2027","","Checkout","The overview lists the products being bought",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","12501","Accepted account ""performance_glitch_user"" can sign in","","Sat Jan 02 08:51:54 UTC 2027","passed","Sat Jan 02 08:52:07 UTC 2027","","Customer sign-in","Accepted account ""performance_glitch_user"" can sign in",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","7892","Protected page /checkout-step-two.html requires sign-in","","Sat Jan 02 08:52:51 UTC 2027","passed","Sat Jan 02 08:52:59 UTC 2027","","Customer sign-in","Protected page /checkout-step-two.html requires sign-in",""
+"  As a signed-in customer
+  I want to sign out, reset my state and move around with the menu
+  So that my account and cart are under my control","5480","""About"" in the menu points to the Sauce Labs website","","Sat Jan 02 08:53:03 UTC 2027","passed","Sat Jan 02 08:53:09 UTC 2027","","Session and navigation","""About"" in the menu points to the Sauce Labs website",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","7865","Sign-in is rejected for 300-character username","","Sat Jan 02 08:52:33 UTC 2027","passed","Sat Jan 02 08:52:41 UTC 2027","","Customer sign-in","Sign-in is rejected for 300-character username",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","9482","Protected page /cart.html requires sign-in","","Sat Jan 02 08:52:44 UTC 2027","passed","Sat Jan 02 08:52:54 UTC 2027","","Customer sign-in","Protected page /cart.html requires sign-in",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","6994","Protected page /checkout-step-one.html requires sign-in","","Sat Jan 02 08:52:48 UTC 2027","passed","Sat Jan 02 08:52:55 UTC 2027","","Customer sign-in","Protected page /checkout-step-one.html requires sign-in",""
+"  As a signed-in customer
+  I want to browse, sort and pick products
+  So that I can find what I want quickly","8103","Cart badge reflects the number of added products","","Sat Jan 02 08:51:29 UTC 2027","passed","Sat Jan 02 08:51:37 UTC 2027","","Product catalogue","Cart badge reflects the number of added products",""
+"  As a signed-in customer
+  I want to browse, sort and pick products
+  So that I can find what I want quickly","9858","The product details page shows the same name and price as the catalogue","","Sat Jan 02 08:51:44 UTC 2027","passed","Sat Jan 02 08:51:54 UTC 2027","","Product catalogue","The product details page shows the same name and price as the catalogue",""
+"  As a signed-in customer
+  I want to browse, sort and pick products
+  So that I can find what I want quickly","9840","The cart survives a page refresh","","Sat Jan 02 08:51:45 UTC 2027","passed","Sat Jan 02 08:51:55 UTC 2027","","Product catalogue","The cart survives a page refresh",""
+"  As a signed-in customer
+  I want to browse, sort and pick products
+  So that I can find what I want quickly","8522","Customer sorts the catalogue by Name (A to Z)","","Sat Jan 02 08:51:21 UTC 2027","passed","Sat Jan 02 08:51:29 UTC 2027","","Product catalogue","Customer sorts the catalogue by Name (A to Z)",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","8246","Sign-in is rejected for username with leading space","","Sat Jan 02 08:52:20 UTC 2027","passed","Sat Jan 02 08:52:28 UTC 2027","","Customer sign-in","Sign-in is rejected for username with leading space",""
+"  As a signed-in customer
+  I want to browse, sort and pick products
+  So that I can find what I want quickly","8849","Removing a product from the catalogue updates the cart badge","","Sat Jan 02 08:51:35 UTC 2027","passed","Sat Jan 02 08:51:44 UTC 2027","","Product catalogue","Removing a product from the catalogue updates the cart badge",""
+"  As a signed-in customer
+  I want to browse, sort and pick products
+  So that I can find what I want quickly","9499","A product can be added to the cart from its details page","","Sat Jan 02 08:51:45 UTC 2027","passed","Sat Jan 02 08:51:54 UTC 2027","","Product catalogue","A product can be added to the cart from its details page",""
+"  As a customer with products in my cart
+  I want to enter my details and pay
+  So that I receive the products I chose
+
+  Input placeholders: [space] = one space character, [ax50] = ""a"" repeated 50 times.","11039","Customer completes a purchase","","Sat Jan 02 08:51:06 UTC 2027","passed","Sat Jan 02 08:51:17 UTC 2027","","Checkout","Customer completes a purchase",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","8676","Sign-in is rejected for script tag","","Sat Jan 02 08:52:29 UTC 2027","passed","Sat Jan 02 08:52:38 UTC 2027","","Customer sign-in","Sign-in is rejected for script tag",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","8100","Sign-in is rejected for SQL injection","","Sat Jan 02 08:52:28 UTC 2027","passed","Sat Jan 02 08:52:36 UTC 2027","","Customer sign-in","Sign-in is rejected for SQL injection",""
+"  As a customer with products in my cart
+  I want to enter my details and pay
+  So that I receive the products I chose
+
+  Input placeholders: [space] = one space character, [ax50] = ""a"" repeated 50 times.","10504","Checkout is blocked when the first name is missing","","Sat Jan 02 08:50:34 UTC 2027","passed","Sat Jan 02 08:50:45 UTC 2027","","Checkout","Checkout is blocked when the first name is missing",""
+"  As a customer with products in my cart
+  I want to enter my details and pay
+  So that I receive the products I chose
+
+  Input placeholders: [space] = one space character, [ax50] = ""a"" repeated 50 times.","10094","Cancelling on the information step returns to the cart","","Sat Jan 02 08:50:56 UTC 2027","passed","Sat Jan 02 08:51:06 UTC 2027","","Checkout","Cancelling on the information step returns to the cart",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","7407","Sign-in is rejected for unknown user","","Sat Jan 02 08:52:11 UTC 2027","passed","Sat Jan 02 08:52:18 UTC 2027","","Customer sign-in","Sign-in is rejected for unknown user",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","7912","Accepted account ""standard_user"" can sign in","","Sat Jan 02 08:51:46 UTC 2027","passed","Sat Jan 02 08:51:54 UTC 2027","","Customer sign-in","Accepted account ""standard_user"" can sign in",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","7276","Sign-in is rejected for username with trailing space","","Sat Jan 02 08:52:22 UTC 2027","passed","Sat Jan 02 08:52:29 UTC 2027","","Customer sign-in","Sign-in is rejected for username with trailing space",""
+"  As a customer with products in my cart
+  I want to enter my details and pay
+  So that I receive the products I chose
+
+  Input placeholders: [space] = one space character, [ax50] = ""a"" repeated 50 times.","10401","Back Home after an order returns to an empty catalogue","","Sat Jan 02 08:51:10 UTC 2027","passed","Sat Jan 02 08:51:21 UTC 2027","","Checkout","Back Home after an order returns to an empty catalogue",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","7334","Sign-in is rejected for empty username","","Sat Jan 02 08:52:04 UTC 2027","passed","Sat Jan 02 08:52:11 UTC 2027","","Customer sign-in","Sign-in is rejected for empty username",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","7569","Sign-in is rejected for password in upper case","","Sat Jan 02 08:52:18 UTC 2027","passed","Sat Jan 02 08:52:26 UTC 2027","","Customer sign-in","Sign-in is rejected for password in upper case",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","6392","The password is masked while typing","","Sat Jan 02 08:52:38 UTC 2027","passed","Sat Jan 02 08:52:44 UTC 2027","","Customer sign-in","The password is masked while typing",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","8263","Sign-in is rejected for non-ASCII username","","Sat Jan 02 08:52:35 UTC 2027","passed","Sat Jan 02 08:52:43 UTC 2027","","Customer sign-in","Sign-in is rejected for non-ASCII username",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","7041","Locked-out account is denied access with a clear message","","Sat Jan 02 08:52:03 UTC 2027","passed","Sat Jan 02 08:52:11 UTC 2027","","Customer sign-in","Locked-out account is denied access with a clear message",""
+"  As a customer with products in my cart
+  I want to enter my details and pay
+  So that I receive the products I chose
+
+  Input placeholders: [space] = one space character, [ax50] = ""a"" repeated 50 times.","10473","Cancelling on the overview returns to the catalogue and keeps the cart","","Sat Jan 02 08:51:05 UTC 2027","passed","Sat Jan 02 08:51:16 UTC 2027","","Checkout","Cancelling on the overview returns to the catalogue and keeps the cart",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","7741","The login error can be dismissed","","Sat Jan 02 08:52:36 UTC 2027","passed","Sat Jan 02 08:52:44 UTC 2027","","Customer sign-in","The login error can be dismissed",""
+"  As a customer with products in my cart
+  I want to enter my details and pay
+  So that I receive the products I chose
+
+  Input placeholders: [space] = one space character, [ax50] = ""a"" repeated 50 times.","9837","The checkout error can be dismissed","","Sat Jan 02 08:50:45 UTC 2027","passed","Sat Jan 02 08:50:55 UTC 2027","","Checkout","The checkout error can be dismissed",""
+"  As a customer with products in mind
+  I want to review and adjust my cart
+  So that I only pay for what I really want","28598","Continue Shopping returns to the catalogue and keeps the cart","","Sat Jan 02 08:50:06 UTC 2027","passed","Sat Jan 02 08:50:34 UTC 2027","","Shopping cart","Continue Shopping returns to the catalogue and keeps the cart",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","7290","Sign-in is rejected for password with trailing space","","Sat Jan 02 08:52:26 UTC 2027","passed","Sat Jan 02 08:52:33 UTC 2027","","Customer sign-in","Sign-in is rejected for password with trailing space",""
+"  As a signed-in customer
+  I want to sign out, reset my state and move around with the menu
+  So that my account and cart are under my control","9591","The browser Back button does not reopen the catalogue after signing out","","Sat Jan 02 08:52:55 UTC 2027","passed","Sat Jan 02 08:53:05 UTC 2027","","Session and navigation","The browser Back button does not reopen the catalogue after signing out",""
+"  As a customer with products in my cart
+  I want to enter my details and pay
+  So that I receive the products I chose
+
+  Input placeholders: [space] = one space character, [ax50] = ""a"" repeated 50 times.","11475","Buying every product gives the correct totals","","Sat Jan 02 08:51:14 UTC 2027","passed","Sat Jan 02 08:51:26 UTC 2027","","Checkout","Buying every product gives the correct totals",""
+"  As a customer with products in my cart
+  I want to enter my details and pay
+  So that I receive the products I chose
+
+  Input placeholders: [space] = one space character, [ax50] = ""a"" repeated 50 times.","9898","Checkout is blocked when every field is missing","","Sat Jan 02 08:50:42 UTC 2027","passed","Sat Jan 02 08:50:52 UTC 2027","","Checkout","Checkout is blocked when every field is missing",""
+"  As a customer with products in mind
+  I want to review and adjust my cart
+  So that I only pay for what I really want","7570","An empty cart shows no products","","Sat Jan 02 08:50:34 UTC 2027","passed","Sat Jan 02 08:50:42 UTC 2027","","Shopping cart","An empty cart shows no products",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","9729","Accepted account ""problem_user"" can sign in","","Sat Jan 02 08:51:54 UTC 2027","passed","Sat Jan 02 08:52:03 UTC 2027","","Customer sign-in","Accepted account ""problem_user"" can sign in",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","9134","Accepted account ""visual_user"" can sign in","","Sat Jan 02 08:51:55 UTC 2027","passed","Sat Jan 02 08:52:04 UTC 2027","","Customer sign-in","Accepted account ""visual_user"" can sign in",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","8481","Sign-in is rejected for username in upper case","","Sat Jan 02 08:52:18 UTC 2027","passed","Sat Jan 02 08:52:27 UTC 2027","","Customer sign-in","Sign-in is rejected for username in upper case",""
+"  As a signed-in customer
+  I want to browse, sort and pick products
+  So that I can find what I want quickly","9287","Customer sorts the catalogue by Price (low to high)","","Sat Jan 02 08:51:26 UTC 2027","passed","Sat Jan 02 08:51:35 UTC 2027","","Product catalogue","Customer sorts the catalogue by Price (low to high)",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","7733","Sign-in is rejected for single-character password","","Sat Jan 02 08:52:12 UTC 2027","passed","Sat Jan 02 08:52:20 UTC 2027","","Customer sign-in","Sign-in is rejected for single-character password",""
+"  As a customer with products in my cart
+  I want to enter my details and pay
+  So that I receive the products I chose
+
+  Input placeholders: [space] = one space character, [ax50] = ""a"" repeated 50 times.","10011","The checkout form accepts an apostrophe and a hyphen","","Sat Jan 02 08:50:46 UTC 2027","passed","Sat Jan 02 08:50:56 UTC 2027","","Checkout","The checkout form accepts an apostrophe and a hyphen",""
+"  As a signed-in customer
+  I want to browse, sort and pick products
+  So that I can find what I want quickly","8827","The product button switches between ""Add to cart"" and ""Remove""","","Sat Jan 02 08:51:37 UTC 2027","passed","Sat Jan 02 08:51:46 UTC 2027","","Product catalogue","The product button switches between ""Add to cart"" and ""Remove""",""
+"  As a signed-in customer
+  I want to sign out, reset my state and move around with the menu
+  So that my account and cart are under my control","9467","Signing out ends the session","","Sat Jan 02 08:52:54 UTC 2027","passed","Sat Jan 02 08:53:03 UTC 2027","","Session and navigation","Signing out ends the session",""
+"  As a signed-in customer
+  I want to sign out, reset my state and move around with the menu
+  So that my account and cart are under my control","7508","""All Items"" in the menu returns to the catalogue","","Sat Jan 02 08:53:00 UTC 2027","passed","Sat Jan 02 08:53:07 UTC 2027","","Session and navigation","""All Items"" in the menu returns to the catalogue",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","8056","Sign-in is rejected for empty password","","Sat Jan 02 08:52:04 UTC 2027","passed","Sat Jan 02 08:52:12 UTC 2027","","Customer sign-in","Sign-in is rejected for empty password",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","9254","Accepted account ""error_user"" can sign in","","Sat Jan 02 08:51:54 UTC 2027","passed","Sat Jan 02 08:52:04 UTC 2027","","Customer sign-in","Accepted account ""error_user"" can sign in",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","7598","Sign-in is rejected for wrong password","","Sat Jan 02 08:52:11 UTC 2027","passed","Sat Jan 02 08:52:18 UTC 2027","","Customer sign-in","Sign-in is rejected for wrong password",""
+"  As a customer with products in my cart
+  I want to enter my details and pay
+  So that I receive the products I chose
+
+  Input placeholders: [space] = one space character, [ax50] = ""a"" repeated 50 times.","10465","Checkout is blocked when the postal code is missing","","Sat Jan 02 08:50:34 UTC 2027","passed","Sat Jan 02 08:50:45 UTC 2027","","Checkout","Checkout is blocked when the postal code is missing",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","7492","Sign-in is rejected for single-character username","","Sat Jan 02 08:52:15 UTC 2027","passed","Sat Jan 02 08:52:22 UTC 2027","","Customer sign-in","Sign-in is rejected for single-character username",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","7798","Sign-in is rejected for both fields empty","","Sat Jan 02 08:52:07 UTC 2027","passed","Sat Jan 02 08:52:15 UTC 2027","","Customer sign-in","Sign-in is rejected for both fields empty",""
+"  As a signed-in customer
+  I want to browse, sort and pick products
+  So that I can find what I want quickly","8977","Customer sorts the catalogue by Price (high to low)","","Sat Jan 02 08:51:27 UTC 2027","passed","Sat Jan 02 08:51:36 UTC 2027","","Product catalogue","Customer sorts the catalogue by Price (high to low)",""
+"  As a customer with products in mind
+  I want to review and adjust my cart
+  So that I only pay for what I really want","28595","Removing a product on the cart page","","Sat Jan 02 08:50:06 UTC 2027","passed","Sat Jan 02 08:50:34 UTC 2027","","Shopping cart","Removing a product on the cart page",""
+"  As a customer with products in my cart
+  I want to enter my details and pay
+  So that I receive the products I chose
+
+  Input placeholders: [space] = one space character, [ax50] = ""a"" repeated 50 times.","9936","The checkout form accepts single-character values","","Sat Jan 02 08:50:55 UTC 2027","passed","Sat Jan 02 08:51:05 UTC 2027","","Checkout","The checkout form accepts single-character values",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","7867","Protected page /checkout-complete.html requires sign-in","","Sat Jan 02 08:52:52 UTC 2027","passed","Sat Jan 02 08:53:00 UTC 2027","","Customer sign-in","Protected page /checkout-complete.html requires sign-in",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","7905","Sign-in is rejected for whitespace-only username","","Sat Jan 02 08:52:27 UTC 2027","passed","Sat Jan 02 08:52:35 UTC 2027","","Customer sign-in","Sign-in is rejected for whitespace-only username",""
+"  As a customer with products in my cart
+  I want to enter my details and pay
+  So that I receive the products I chose
+
+  Input placeholders: [space] = one space character, [ax50] = ""a"" repeated 50 times.","7465","The checkout form accepts a postal code with letters","","Sat Jan 02 08:50:52 UTC 2027","passed","Sat Jan 02 08:50:59 UTC 2027","","Checkout","The checkout form accepts a postal code with letters",""
+"  As a signed-in customer
+  I want to browse, sort and pick products
+  So that I can find what I want quickly","10020","Adding every product shows six on the cart badge","","Sat Jan 02 08:51:35 UTC 2027","passed","Sat Jan 02 08:51:45 UTC 2027","","Product catalogue","Adding every product shows six on the cart badge",""
+"  As a signed-in customer
+  I want to sign out, reset my state and move around with the menu
+  So that my account and cart are under my control","8552","Resetting the app state empties the cart","","Sat Jan 02 08:52:59 UTC 2027","passed","Sat Jan 02 08:53:07 UTC 2027","","Session and navigation","Resetting the app state empties the cart",""
+"  As a customer with products in my cart
+  I want to enter my details and pay
+  So that I receive the products I chose
+
+  Input placeholders: [space] = one space character, [ax50] = ""a"" repeated 50 times.","10206","The checkout form accepts Turkish characters","","Sat Jan 02 08:50:45 UTC 2027","passed","Sat Jan 02 08:50:55 UTC 2027","","Checkout","The checkout form accepts Turkish characters",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","7782","Protected page /inventory-item.html?id=4 requires sign-in","","Sat Jan 02 08:52:44 UTC 2027","passed","Sat Jan 02 08:52:52 UTC 2027","","Customer sign-in","Protected page /inventory-item.html?id=4 requires sign-in",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","7375","The customer can sign in with the Enter key","","Sat Jan 02 08:52:41 UTC 2027","passed","Sat Jan 02 08:52:48 UTC 2027","","Customer sign-in","The customer can sign in with the Enter key",""
+"  As a customer with products in my cart
+  I want to enter my details and pay
+  So that I receive the products I chose
+
+  Input placeholders: [space] = one space character, [ax50] = ""a"" repeated 50 times.","11231","Checkout is blocked when the last name is missing","","Sat Jan 02 08:50:34 UTC 2027","passed","Sat Jan 02 08:50:46 UTC 2027","","Checkout","Checkout is blocked when the last name is missing",""
+"  As a signed-in customer
+  I want to browse, sort and pick products
+  So that I can find what I want quickly","8868","Removing the only product hides the cart badge","","Sat Jan 02 08:51:36 UTC 2027","passed","Sat Jan 02 08:51:45 UTC 2027","","Product catalogue","Removing the only product hides the cart badge",""
+"  As a customer with products in mind
+  I want to review and adjust my cart
+  So that I only pay for what I really want","28666","Removing every product leaves an empty cart","","Sat Jan 02 08:50:06 UTC 2027","passed","Sat Jan 02 08:50:34 UTC 2027","","Shopping cart","Removing every product leaves an empty cart",""
+"  As a signed-in customer
+  I want to browse, sort and pick products
+  So that I can find what I want quickly","11411","The catalogue lists six products, each with a name, a price and an image","","Sat Jan 02 08:51:16 UTC 2027","passed","Sat Jan 02 08:51:27 UTC 2027","","Product catalogue","The catalogue lists six products, each with a name, a price and an image",""
+"  As a Swag Labs customer
+  I want to sign in with my account
+  So that I can browse and buy products
+
+  Input placeholders: [space] = one space character, [ax300] = ""a"" repeated 300 times.","7813","Protected page /inventory.html requires sign-in","","Sat Jan 02 08:52:43 UTC 2027","passed","Sat Jan 02 08:52:51 UTC 2027","","Customer sign-in","Protected page /inventory.html requires sign-in",""
+"  As a customer with products in my cart
+  I want to enter my details and pay
+  So that I receive the products I chose
+
+  Input placeholders: [space] = one space character, [ax50] = ""a"" repeated 50 times.","10520","Tax is 8% of the item total","","Sat Jan 02 08:51:04 UTC 2027","passed","Sat Jan 02 08:51:14 UTC 2027","","Checkout","Tax is 8% of the item total",""
